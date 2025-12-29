@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Cyber Login</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body { background-color: #050505; color: #22c55e; font-family: monospace; }
+        .neon-border { border: 1px solid #22c55e; box-shadow: 0 0 15px rgba(34, 197, 94, 0.3); }
+    </style>
+</head>
+<body class="flex items-center justify-center h-screen">
+    <div class="p-10 neon-border bg-black w-96">
+        <h1 class="text-2xl font-bold mb-6 tracking-tighter uppercase border-b border-green-900 pb-2">User_Entry</h1>
+        <form action="{{ url_for('login') }}" method="post" class="space-y-4">
+            <p class="text-[10px] text-green-800 uppercase">Input Identity:</p>
+            <input type="text" name="nm" placeholder="Enter Name..." required
+                   class="w-full bg-transparent border border-green-900 p-2 text-green-500 focus:outline-none focus:border-green-400">
+            <button type="submit" class="w-full bg-green-600 hover:bg-green-500 text-black font-bold py-2 transition-all">
+                SAVE_TO_DATABASE
+            </button>
+        </form>
+    </div>
+</body>
+</html>
