@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>System Database</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body { background-color: #050505; color: #22c55e; font-family: monospace; }
+        .neon-text { text-shadow: 0 0 5px #22c55e; }
+    </style>
+</head>
+<body class="p-10">
+    <div class="max-w-2xl mx-auto">
+        <header class="mb-10 border-b border-green-900 pb-4">
+            <h1 class="text-3xl font-bold neon-text uppercase tracking-widest">Registered_Nodes</h1>
+            <p class="text-xs text-green-800">DATABASE: SQLITE3 | STATUS: ACTIVE</p>
+        </header>
+
+        <table class="w-full text-left border-collapse">
+            <thead>
+                <tr class="text-green-800 border-b border-green-900 text-xs uppercase">
+                    <th class="py-2">ID_PTR</th>
+                    <th class="py-2">NODE_NAME</th>
+                </tr>
+            </thead>
+            <tbody class="text-sm">
+                {% for row in rows %}
+                <tr class="border-b border-green-900/30 hover:bg-green-900/10">
+                    <td class="py-3 font-bold text-green-700">#00{{row["id"]}}</td>
+                    <td class="py-3 text-white uppercase tracking-tighter">{{row["name"]}}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+        <div class="mt-8">
+            <a href="{{ url_for('index') }}" class="text-[10px] border border-green-900 px-4 py-2 hover:bg-green-600 hover:text-black transition">
+                << BACK_TO_INPUT
+            </a>
+        </div>
+    </div>
+</body>
+</html>
